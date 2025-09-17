@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const bodyParser = require("body-parser");
 const {
   cors_config,
   mqtt_broker_config,
@@ -36,9 +35,9 @@ const router = apis_setups(
   read_database
 );
 app.use(cors(cors_config));
-app.use(bodyParser.json());
+app.use(express.json());
 app.use(
-  bodyParser.urlencoded({
+  express.urlencoded({
     extended: true,
   })
 );

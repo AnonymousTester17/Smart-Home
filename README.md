@@ -1,6 +1,6 @@
-# MERN + ESP32 Smart Home Dashboard
+# MERN Smart Home Dashboard
 
-Welcome to the MERN + ESP32 Smart Home Dashboard project! This project combines the power of the MERN stack (MongoDB, Express.js, React, Node.js) with ESP32 micro-controllers to create a comprehensive smart home dashboard.
+Welcome to the MERN Smart Home Dashboard project! This project uses the MERN stack (MongoDB, Express.js, React, Node.js) to create a comprehensive smart home dashboard.
 
 ## Screenshots
 
@@ -22,15 +22,15 @@ Welcome to the MERN + ESP32 Smart Home Dashboard project! This project combines 
 
 - Node.js and npm (Node Package Manager)
 - MongoDB (for server database)
-- ESP32 micro-controllers (for IoT devices)
+
 
 ### Installation
 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/NassimBenNsib/SmartHomeDashboard-MERN-ESP32.git
-   cd SmartHomeDashboard-MERN-ESP32
+   git clone https://github.com/NassimBenNsib/SmartHomeDashboard-MERN.git
+   cd SmartHomeDashboard-MERN
     ```
 
 2.  Install server dependencies: `cd server` && `npm install`
@@ -48,7 +48,6 @@ Welcome to the MERN + ESP32 Smart Home Dashboard project! This project combines 
 ## Usage
 1.  Access the dashboard by navigating to http://localhost:3000 in your browser.
 2.  View real-time updates, control devices, and manage room details.
-3.  ESP32 devices can communicate with the server using MQTT.
 
 ## Contributing
 

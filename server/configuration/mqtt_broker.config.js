@@ -8,7 +8,7 @@ const topics_publish = project_publish_parts.map(
   (topic) => `${project_id}/projet-IoT-2022-2023/back-end${topic}`
 );
 const topics_subscribe = project_subscribe_parts.map(
-  (topic) => `${project_id}/projet-IoT-2022-2023/hardware${topic}`
+  (topic) => `${project_id}/projet-IoT-2022-2023/ui${topic}`
 );
 
 const configuration = {
