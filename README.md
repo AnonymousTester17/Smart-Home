@@ -1,28 +1,21 @@
-# MERN Smart Home Dashboard
+# MERN Smart Home Dashboard 
 
-Welcome to the MERN Smart Home Dashboard project! This project uses the MERN stack (MongoDB, Express.js, React, Node.js) to create a comprehensive smart home dashboard.
+Welcome to the MERN Smart Home Dashboard project! This is a fully static client-side application built with React that simulates a smart home dashboard interface.
 
-## Screenshots
-
-![Dashboard](Screenshots/dashboard-1.png)
-![Dashboard](Screenshots/dashboard-2.png)
-![Dashboard](Screenshots/dashboard-3.png)
-![Offline](Screenshots/offline.png "Offline")
 ## Features
 
-- Monitor and control various devices within your smart home remotely.
-- Real-time updates on temperature, humidity, and device statuses.
-- Interactive dashboard for managing room details and device statuses.
-- MQTT integration for efficient communication between devices and the server.
-- Database storage for historical data and analytics.
+- Interactive dashboard for managing room details and device statuses
+- Real-time simulated updates on temperature, humidity, and device statuses
+- Weather charts with mock data
+- Device control interface
+- Room management system
+- Historical data visualization with mock data
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js and npm (Node Package Manager)
-- MongoDB (for server database)
-
 
 ### Installation
 
@@ -31,43 +24,35 @@ Welcome to the MERN Smart Home Dashboard project! This project uses the MERN sta
    ```bash
    git clone https://github.com/NassimBenNsib/SmartHomeDashboard-MERN.git
    cd SmartHomeDashboard-MERN
-    ```
+   ```
 
-2.  Install server dependencies: `cd server` && `npm install`
-3.  Server Configuration 
-    -   Update mqtt_broker_config.js with your MQTT broker details.
-    -   Configure database_setup.js with your MongoDB URI.
-    -   Customize structure.js for your house details.
-4.  Start the server: `npm start`
-5.  Install client dependencies: `cd ../client` && `npm install`
-6.  Client Configuration 
-    -   Update apis.config.js with your apis details.
-    -   Update weather.config.js with your OpenWeather details.
-7.  Start the client: `npm start`
+2. Install client dependencies: `cd client` && `npm install`
+
+3. Start the client: `npm start`
 
 ## Usage
-1.  Access the dashboard by navigating to http://localhost:3000 in your browser.
-2.  View real-time updates, control devices, and manage room details.
 
-## Contributing
+1. Access the dashboard by navigating to http://localhost:3000 in your browser.
+2. View simulated real-time updates, control devices, and manage room details.
+3. All data is generated locally - no external APIs or hardware required.
 
-Contributions are welcome! If you find bugs or want to add new features, please follow these steps:
+## Tech Stack
 
-1.  Fork the repository.
-2.  Create a new branch: git checkout -b feature-name
-3.  Commit your changes: git commit -m 'Add some feature'
-4.  Push to the branch: git push origin feature-name
-5.  Submit a pull request.
+- **Frontend**: React 18 with Redux for state management
+- **UI Components**: Material-UI (@mui/material)
+- **Charts**: Chart.js with react-chartjs-2
+- **Styling**: Styled Components
+- **Data Generation**: @faker-js/faker for mock data
 
-## License
+## Project Structure
 
-This project is licensed under the [MIT License](LICENSE).
+```
+client/
+├── src/
+│   ├── components/     # React components
+│   ├── store/         # Redux store and slices
+│   ├── data/          # Static data and configurations
+│   ├── assets/        # Images and icons
+│   └── utilities/     # Helper functions
+```
 
-## Acknowledgments
-
-This project was inspired by the need for a comprehensive smart home solution.
-Thanks to the open-source community for their invaluable contributions.
-
-## Contact
-
-For questions or inquiries, contact [nassim.bennsib@gmail.com](mailto:nassim.bennsib@gmail.com).

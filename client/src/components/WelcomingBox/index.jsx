@@ -2,9 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { generalDetailsSlice } from "../../store";
 import { faker } from "@faker-js/faker";
-import { weather_apis_urls } from "../../configuration";
 import { quotes } from "../../data";
-import { request } from "../../utilities";
 import UI from "./ui";
 import { useCallback } from "react";
 
@@ -15,19 +13,8 @@ function WelcomingBox() {
   });
 
   const update_weather = useCallback(() => {
-    request({
-      callback: (response) => {
-        dispatcher(
-          generalDetailsSlice.actions.changeWeather(
-            Math.round(response.data.main.temp)
-          )
-        );
-      },
-      method: "get",
-      url: weather_apis_urls.current,
-      title: " Getting weather",
-      withNotification: false,
-    });
+    const temp = Math.round(18 + Math.random() * 12);
+    dispatcher(generalDetailsSlice.actions.changeWeather(temp));
   }, [dispatcher]);
   useEffect(() => {
     update_weather();

@@ -1,28 +1,31 @@
 import { useState, useEffect } from "react";
 import UI from "./ui";
-import { request } from "../../utilities";
-import { apis_base_url } from "../../configuration";
 import { format_measured_data } from "../../helps";
 import { useSelector } from "react-redux";
 
 function HistoryCard() {
   const selectedRoom = useSelector((state) => state.roomsDetails.selectedRoom);
+  const rooms = useSelector((state) => Object.keys(state.roomsDetails.roomsFeaturesDetails));
   const [historyMeasure, setHistoryMeasure] = useState({
     collections_format_1: null,
     collections_format_2: null,
   });
 
   useEffect(() => {
-    request({
-      callback: ({ data }) => {
-        setHistoryMeasure(format_measured_data(data));
-      },
-      method: "get",
-      url: apis_base_url + "/measured-values",
-      title: " Getting weather statics",
-      withNotification: false,
-    });
-  }, []);
+    const now = new Date();
+    const data = [];
+    for (let d = 0; d < 24; d++) {
+      rooms.forEach((room) => {
+        data.push({
+          room,
+          temperature: Math.round(18 + Math.random() * 10),
+          humidity: Math.round(40 + Math.random() * 30),
+          date: new Date(now.getTime() - d * 3600000).toLocaleString(),
+        });
+      });
+    }
+    setHistoryMeasure(format_measured_data(data));
+  }, [rooms]);
 
   const columns = [
     {
@@ -56,15 +59,19 @@ function HistoryCard() {
       data_format_2={historyMeasure.collections_format_2?.[selectedRoom]}
       columns={columns}
       onUpdate={() => {
-        request({
-          callback: ({ data }) => {
-            setHistoryMeasure(format_measured_data(data));
-          },
-          method: "get",
-          url: apis_base_url + "/measured-values",
-          title: " Getting weather statics",
-          withNotification: false,
-        });
+        const now = new Date();
+        const data = [];
+        for (let d = 0; d < 24; d++) {
+          rooms.forEach((room) => {
+            data.push({
+              room,
+              temperature: Math.round(18 + Math.random() * 10),
+              humidity: Math.round(40 + Math.random() * 30),
+              date: new Date(now.getTime() - d * 3600000).toLocaleString(),
+            });
+          });
+        }
+        setHistoryMeasure(format_measured_data(data));
       }}
     />
   );

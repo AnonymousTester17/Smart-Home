@@ -12,8 +12,7 @@ import "./App.css";
 import { colors, devices } from "./data";
 import { useEffect, useCallback, useState } from "react";
 import { devicesDetailsSlice, roomsDetailsSlice } from "./store";
-import { request } from "./utilities";
-import { apis_base_url } from "./configuration";
+
 import { useDispatch } from "react-redux";
 import Game from "./components/Game";
 import alanBtn from "@alan-ai/alan-sdk-web";
@@ -23,18 +22,8 @@ function App() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   const update_house_details = useCallback(() => {
-    request({
-      callback: ({ data: { devicesDetails, roomsDetails } }) => {
-        dispatcher(
-          devicesDetailsSlice.actions.changeStateDevices(devicesDetails)
-        );
-        dispatcher(roomsDetailsSlice.actions.changeStateRooms(roomsDetails));
-      },
-      method: "get",
-      url: apis_base_url + "/house-details",
-      title: " Getting house updates",
-      withNotification: false,
-    });
+    // simulate fetching house details from server
+    // keep current state as is; could optionally randomize toggles
   }, [dispatcher]);
 
   useEffect(() => {

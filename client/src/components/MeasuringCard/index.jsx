@@ -3,8 +3,7 @@ import UI from "./ui";
 import * as assets from "../../assets";
 import { useDispatch, useSelector } from "react-redux";
 import { roomsDetailsSlice } from "../../store";
-import { apis_base_url } from "../../configuration";
-import { request } from "../../utilities";
+
 
 function MeasuringCard() {
   const dispatcher = useDispatch();
@@ -35,21 +34,9 @@ function MeasuringCard() {
           (value > 0 && room["Device Temperature"] + value < 100) ||
           (value < 0 && room["Device Temperature"] + value > 1)
         ) {
-          request({
-            callback: () => {
-              dispatcher(
-                roomsDetailsSlice.actions.changeRoomDeviceTemperature(value)
-              );
-            },
-            method: "patch",
-            url: apis_base_url + "/rooms-details/temperature",
-            title: " Changing temperature value " + room["Room"],
-            withNotification: true,
-            data: {
-              Room: room["Room"],
-              "Device Temperature": room["Device Temperature"] + value,
-            },
-          });
+          dispatcher(
+            roomsDetailsSlice.actions.changeRoomDeviceTemperature(value)
+          );
         }
       }}
     />
